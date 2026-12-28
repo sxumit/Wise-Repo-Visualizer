@@ -26,7 +26,7 @@ type ActiveTab = 'mindmap' | 'architecture' | 'summary';
 
 const API_BASE =
   (import.meta.env.VITE_API_URL as string | undefined)?.replace(/\/+$/, '') ||
-  'http://localhost:8000';
+  (import.meta.env.DEV ? 'http://localhost:8000' : '');
 
 const EXAMPLE_REPOS = [
   { label: 'fastapi/fastapi', url: 'https://github.com/fastapi/fastapi' },
@@ -164,7 +164,9 @@ export default function App() {
     } catch (err) {
       if (err instanceof TypeError && err.message.toLowerCase().includes('fetch')) {
         setError(
-          `Could not connect to the WISE backend at ${API_BASE}. Make sure FastAPI (uvicorn) is running on port 8000.`
+          API_BASE
+            ? `Could not connect to the WISE backend at ${API_BASE}. Check that the backend is live and CORS_ORIGINS allows this site.`
+            : 'Could not reach the WISE backend API (/api/analyze). Set VITE_API_URL on the frontend project and redeploy.'
         );
       } else {
         setError(err instanceof Error ? err.message : 'Something went wrong while analyzing.');
