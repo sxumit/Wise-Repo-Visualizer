@@ -1,0 +1,185 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-ivory: #faf9f5;
+  --bg-card: #f3f1ea;
+  --bg-button: #e7e4db;
+  --bg-button-hover: #dcd8cd;
+  --border-subtle: #e4e1d7;
+  --border-rule: #d8d4c9;
+  --ink: #141413;
+  --ink-soft: #3f3e39;
+  --ink-muted: #6c6a61;
+  --canvas-dark: #0a0a09;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--bg-ivory);
+    color: var(--ink);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    overflow-x: hidden;
+  }
+
+  code,
+  pre,
+  kbd {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #faf9f5;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #d8d4c9;
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #b9b4a6;
+  }
+}
+
+/* Editorial halftone/woven monochrome texture matching the reference banner & hero arch */
+.halftone-banner {
+  background-color: #161616;
+  background-image:
+    radial-gradient(circle at 22% 45%, rgba(255, 255, 255, 0.16) 0%, transparent 40%),
+    radial-gradient(circle at 64% 55%, rgba(210, 210, 205, 0.18) 0%, transparent 38%),
+    radial-gradient(circle at 82% 30%, rgba(160, 160, 158, 0.14) 0%, transparent 32%),
+    radial-gradient(rgba(255, 255, 255, 0.16) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 6px 6px;
+}
+
+.halftone-arch {
+  background-image:
+    radial-gradient(ellipse 68% 95% at 50% 110%, rgba(195, 195, 190, 0.42) 0%, rgba(110, 110, 108, 0.2) 38%, transparent 66%),
+    radial-gradient(rgba(255, 255, 255, 0.22) 1px, transparent 1px);
+  background-size: 100% 100%, 6px 6px;
+  mask-image: radial-gradient(ellipse 72% 96% at 50% 108%, black 0%, black 44%, transparent 72%);
+  -webkit-mask-image: radial-gradient(ellipse 72% 96% at 50% 108%, black 0%, black 44%, transparent 72%);
+}
+
+/* Markmap — Editorial Obsidian Canvas inside Warm Parchment Frame */
+.wise-mindmap svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: grab;
+  user-select: none;
+  background-color: #0b0b0a;
+}
+
+.wise-mindmap svg:active {
+  cursor: grabbing;
+}
+
+.wise-mindmap .markmap-foreign {
+  color: #f3f1ea;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.wise-mindmap .markmap-foreign strong {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.wise-mindmap .markmap-foreign code {
+  background: #1c1b19;
+  color: #e6c79c;
+  border: 1px solid #35332f;
+  border-radius: 5px;
+  padding: 1px 5px;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 11.5px;
+}
+
+.wise-mindmap .markmap-node > circle {
+  cursor: pointer;
+  fill: #0b0b0a;
+  stroke-width: 2;
+}
+
+.wise-mindmap .markmap-link {
+  fill: none;
+  opacity: 0.9;
+}
+
+/* Mermaid — Editorial Monochrome + Warm Parchment Ink Theme */
+.wise-mermaid svg {
+  max-width: none;
+  height: auto;
+}
+
+.wise-mermaid .cluster rect {
+  fill: #141412 !important;
+  stroke: #34322e !important;
+  stroke-width: 1px !important;
+  rx: 10px;
+  ry: 10px;
+}
+
+.wise-mermaid .cluster-label text,
+.wise-mermaid .cluster-label span {
+  color: #c7c2b6 !important;
+  fill: #c7c2b6 !important;
+  font-family: 'Inter', sans-serif !important;
+  font-weight: 500 !important;
+  font-size: 11.5px !important;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.wise-mermaid .node rect,
+.wise-mermaid .node circle,
+.wise-mermaid .node polygon {
+  fill: #1b1b18 !important;
+  stroke: #8f8a7e !important;
+  stroke-width: 1.15px !important;
+}
+
+.wise-mermaid .nodeLabel,
+.wise-mermaid .label {
+  color: #faf9f5 !important;
+  fill: #faf9f5 !important;
+  font-family: 'Inter', sans-serif !important;
+}
+
+.wise-mermaid .flowchart-link {
+  stroke: #d4cfc3 !important;
+  stroke-width: 1.35px !important;
+}
+
+.wise-mermaid .edgeLabel,
+.wise-mermaid .edgeLabel rect {
+  background-color: #0b0b0a !important;
+  fill: #0b0b0a !important;
+  color: #b5b0a4 !important;
+}
+
+.wise-mermaid .marker {
+  fill: #d4cfc3 !important;
+  stroke: #d4cfc3 !important;
+}
+
+@keyframes pulse-bar {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.animate-pulse-bar {
+  animation: pulse-bar 1.6s ease-in-out infinite;
+}
